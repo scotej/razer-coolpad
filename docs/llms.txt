@@ -1,0 +1,23 @@
+# coolpad: Razer Laptop Cooling Pad control for Mac
+
+> Free, open-source command-line tool that controls the fan and RGB lights of the Razer Laptop Cooling Pad (RC21-0230, USB 1532:0f43) on macOS without Razer Synapse. It sets the fan speed from the Mac's chip temperature.
+
+Install (Apple silicon Macs, no admin rights):
+
+    curl -fsSL https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/install.sh | sh
+
+- Guided setup in the terminal: `coolpad setup`
+- Noise levels: `coolpad noise silent`, `quiet` (default) or `strong`
+- Fixed speed: `coolpad set 1500` (800-3200 RPM); `coolpad off`; `coolpad auto` for temperature control
+- Lights: `coolpad light heat` (thermometer), `rainbow`, `wave`, `breathe`, `off`, or a hex colour
+- macOS starts it when the pad is connected and it quits when the pad is unplugged; about 2 MB of memory while running
+- Written in C, MIT licence, no network connections
+- Tested on a MacBook Pro M5 Pro, macOS 27.2, pad firmware 1.10. Other Apple silicon Macs are expected to work but are untested. Intel Macs are not supported.
+- In one short test the pad did not measurably lower chip temperature on that MacBook Pro, so the default favours silence.
+- Not affiliated with Razer Inc.
+
+## Links
+
+- [Source and documentation](https://github.com/scotej/razer-laptop-cooling-pad-mac)
+- [README](https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/README.md)
+- [Releases](https://github.com/scotej/razer-laptop-cooling-pad-mac/releases)

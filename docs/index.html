@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razer Laptop Cooling Pad on Mac: fan and RGB control without Synapse</title>
+<meta name="description" content="coolpad is a free command-line tool that controls the Razer Laptop Cooling Pad on macOS. Fan speed follows your Mac's temperature, and it is silent until the Mac works hard. No Razer Synapse needed.">
+<link rel="canonical" href="https://scotej.github.io/razer-laptop-cooling-pad-mac/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Razer Laptop Cooling Pad control for Mac">
+<meta property="og:description" content="Fan speed follows your Mac's temperature. Silent until it works hard. No Synapse.">
+<meta property="og:url" content="https://scotej.github.io/razer-laptop-cooling-pad-mac/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "coolpad",
+   "alternateName": "Razer Laptop Cooling Pad control for Mac",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "macOS 13 or later, Apple silicon",
+   "softwareVersion": "1.0.0",
+   "license": "https://opensource.org/license/mit",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "url": "https://scotej.github.io/razer-laptop-cooling-pad-mac/",
+   "downloadUrl": "https://github.com/scotej/razer-laptop-cooling-pad-mac/releases/latest",
+   "description": "Command-line tool that controls the fan and RGB lights of the Razer Laptop Cooling Pad on macOS without Razer Synapse."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I use the Razer Laptop Cooling Pad on a Mac without Synapse?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. coolpad talks to the pad directly over USB, sets the fan from the Mac's chip temperature and controls the lights."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the fan not spin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If the pad accepts commands but does not spin, check its power adapter and press the power button on the pad. The Mac cannot switch it on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the pad cool a MacBook?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Barely, in one short test. A MacBook Pro M5 Pro under a steady 80 W load averaged 89.8 °C with the pad off and 89.3 °C at 2400 RPM, which is within normal variation. Longer sessions were not tested. That is why the default favours silence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which Macs work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is built for Apple silicon Macs on macOS 13 or later, and tested on a MacBook Pro M5 Pro with macOS 27.2 and pad firmware 1.10."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root{--bg:#f6f7f5;--ink:#15181a;--soft:#5b6468;--line:#d5dad8;--code:#e9ecea;--off:#c9cfcd}
+@media (prefers-color-scheme:dark){:root{--bg:#101314;--ink:#e8eceb;--soft:#98a3a6;--line:#2a3032;--code:#1a1f21;--off:#23292b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:clamp(2rem,7vw,5rem) 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 1rem;text-wrap:balance}
+h2{font-size:1.3rem;letter-spacing:-.01em;margin:3rem 0 .5rem}
+h3{font-size:1rem;margin:1.5rem 0 .15rem}
+p{margin:0 0 1rem;max-width:62ch}.lead{font-size:1.15rem;color:var(--soft)}
+a{color:inherit;text-underline-offset:.2em}
+.strip{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin:2rem 0 .5rem}
+.strip i{height:12px;border-radius:3px;background:var(--off)}
+.scale{display:flex;justify-content:space-between;color:var(--soft);font-size:.85rem;margin-bottom:2rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto;font:.88rem/1.6 ui-monospace,Menlo,monospace;margin:0 0 1rem}
+.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;font-size:.92rem;color:var(--bg);background:var(--ink);border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #2f9dff;outline-offset:3px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500}
+footer{margin-top:4rem;color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Razer Laptop Cooling Pad control for Mac</h1>
+<p class="lead">coolpad sets the pad's fan from your Mac's chip temperature, so it stays silent until the Mac works hard. No Razer Synapse.</p>
+<div class="strip" role="img" aria-label="The pad's 18 lights as a thermometer, blue to red, lit about two thirds of the way" id="strip"></div>
+<div class="scale" aria-hidden="true"><span>50 °C</span><span>The pad's light strip as a thermometer</span><span>100 °C</span></div>
+<h2>Install</h2>
+<pre class="wrap"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/install.sh | sh</code></pre>
+<p><button type="button" id="copy">Copy command</button></p>
+<p>This downloads one small program and walks you through setup in the terminal. It needs an Apple silicon Mac and no admin password. <a href="https://github.com/scotej/razer-laptop-cooling-pad-mac">Read the source on GitHub</a>.</p>
+<h2>What it does</h2>
+<p>macOS starts coolpad when you connect the pad, or the dock it hangs off. It quits a few seconds after you disconnect, so nothing runs when you are away from your desk. While running it uses about 2 MB of memory.</p>
+<pre><code>coolpad status          what it is doing
+coolpad noise quiet     silent, quiet or strong
+coolpad light heat      the thermometer above
+coolpad set 1500        hold one speed
+coolpad uninstall       remove everything</code></pre>
+<h2>Noise levels</h2>
+<div class="table"><table>
+<tr><th>Level</th><th>Fan starts</th><th>Fan speed</th></tr>
+<tr><td>silent</td><td>95 °C for 30 s</td><td>800 to 1000 RPM</td></tr>
+<tr><td>quiet (default)</td><td>85 °C for 15 s</td><td>800 to 1600 RPM</td></tr>
+<tr><td>strong</td><td>80 °C for 10 s</td><td>800 to 3200 RPM</td></tr>
+</table></div>
+<h2>Questions</h2>
+<h3>Can I use the Razer Laptop Cooling Pad on a Mac without Synapse?</h3>
+<p>Yes. coolpad talks to the pad directly over USB, sets the fan from the Mac's chip temperature and controls the lights.</p>
+<h3>Why does the fan not spin?</h3>
+<p>If the pad accepts commands but does not spin, check its power adapter and press the power button on the pad. The Mac cannot switch it on.</p>
+<h3>Does the pad cool a MacBook?</h3>
+<p>Barely, in one short test. A MacBook Pro M5 Pro under a steady 80 W load averaged 89.8 °C with the pad off and 89.3 °C at 2400 RPM, which is within normal variation. Longer sessions were not tested. That is why the default favours silence.</p>
+<h3>Which Macs work?</h3>
+<p>It is built for Apple silicon Macs on macOS 13 or later, and tested on a MacBook Pro M5 Pro with macOS 27.2 and pad firmware 1.10.</p>
+<footer>MIT licensed. Not affiliated with or endorsed by Razer Inc.</footer>
+</main>
+<script>
+const strip=document.getElementById('strip');
+for(let i=0;i<18;i++){const e=document.createElement('i');if(i<12)e.style.background=`hsl(${240-240*i/17} 85% 52%)`;strip.append(e)}
+const copy=document.getElementById('copy');
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);copy.textContent='Copied'}catch{copy.textContent='Select the command and copy it'}setTimeout(()=>copy.textContent='Copy command',2500)};
+</script>
+</body>
+</html>
