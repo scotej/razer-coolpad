@@ -1,11 +1,11 @@
 #!/bin/sh
 # Installs coolpad for the current user, then starts its guided setup. No admin rights needed.
-#   curl -fsSL https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/scotej/razer-coolpad/main/install.sh | sh
 set -eu
 
 # Everything is in a function so a download that is cut short runs nothing.
 main() {
-    release=https://github.com/scotej/razer-laptop-cooling-pad-mac/releases/latest/download
+    release=https://github.com/scotej/razer-coolpad/releases/latest/download
     folder="$HOME/.local/bin"
 
     [ "$(id -u)" != 0 ] || stop "Please run this without sudo."

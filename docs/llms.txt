@@ -4,7 +4,7 @@
 
 Install (Apple silicon Macs, no admin rights):
 
-    curl -fsSL https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/install.sh | sh
+    curl -fsSL https://raw.githubusercontent.com/scotej/razer-coolpad/main/install.sh | sh
 
 - Guided setup in the terminal: `coolpad setup`
 - Noise levels: `coolpad noise silent`, `quiet` (default) or `strong`
@@ -18,6 +18,7 @@ Install (Apple silicon Macs, no admin rights):
 
 ## Links
 
-- [Source and documentation](https://github.com/scotej/razer-laptop-cooling-pad-mac)
-- [README](https://raw.githubusercontent.com/scotej/razer-laptop-cooling-pad-mac/main/README.md)
-- [Releases](https://github.com/scotej/razer-laptop-cooling-pad-mac/releases)
+- [Source and documentation](https://github.com/scotej/razer-coolpad)
+- [README](https://raw.githubusercontent.com/scotej/razer-coolpad/main/README.md)
+- [Details: fan curves, test results, USB protocol](https://raw.githubusercontent.com/scotej/razer-coolpad/main/DETAILS.md)
+- [Releases](https://github.com/scotej/razer-coolpad/releases)
